@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f5f5;
+        }
+        header {
+            background-color: #7b1899;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .centro {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+        header p {
+            margin: 5px 0 0;
+            font-size: 1.2em;
+        }
+        #lista {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            width: 820px;
+            margin: 20px auto;
+            gap: 20px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            display: block;
+        }
+        .especie {
+            position: absolute;
+            z-index: 1;
+            top: 10px;
+            left: 10px;
+            background-color: #7b1899;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .cachorro {
+            background-color: #d97006;
+        }
+        .gato {
+            background-color: #2563eb;
+        }
+        .coelho {
+            background-color: #db2777;
+        }
+        .info {
+            padding: 15px;
+            flex: 1;
+        }
+        .info h2 {
+            margin: 0 0 10px;
+            font-size: 1.5em;
+        }
+        .raca {
+            color: #6b7280;
+            margin: 0 0 10px;
+            font-size: 1.2em;
+        }
+        .descricao {
+            color: #4b5563;
+            margin: 0 0 10px;
+            font-size: 1em;
+        }
+        .tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            margin-right: 5px;
+        }
+        .cinzaclaro {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            font-weight: bold;
+        }
+        .verde {
+            background-color: #16a34a;
+            color: white;
+            font-weight: bold;
+        }
+        .azul {
+            background-color: #0891b2;
+            color: white;
+            font-weight: bold;
+        }
+        .cinza {
+            background-color: #9ca3af;
+            color: white;
+            font-weight: bold;
+        }
+        button {
+            margin: 0 12px 12px 12px;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2563eb;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        button:disabled {
+            background-color: #cfd1d5;
+            cursor: not-allowed;
+        }
+        .adotado {
+            opacity: 0.55;
+        }
+        .adotado img {
+            filter: grayscale(100%);
+        }
+        .adotado .especie {
+            background-color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="centro">
+            <h1>Abrigo Patas Amigas</h1>
+            <p>Paulo Afonso - BA</p>
+        </div>
+    </header>
+    <div id="lista"> </div>
+    <script>
+        const animais = [
+           { nome: "Thor", especie: "cachorro", raca: "Vira-lata", idade: "3 anos", porte: "grande", descricao: "Brincalhão e ótimo com crianças.", disponivel: true, vacinado: true, imagem: "./Mongrel_1.jpg"},
+           { nome: "Mel", especie: "cachorro", raca: "Caramelo", idade: "2 anos", porte: "médio", descricao: "Carinhosa, adora passear.", disponivel: true, vacinado: true, imagem: "./WhatsApp Image 2026-12-07 at 22.55.44.jpeg"},
+           { nome: "Bidu", especie: "cachorro", raca: "Beagle", idade: "6 anos", porte: "médio", descricao: "Calmo, ideal para apartamento.", disponivel: false, vacinado: true, imagem: "./WhatsApp Image 2026-12-07 at 23.00.59 (1).jpeg"},
+           { nome: "Pipoca", especie: "cachorro", raca: "Poodle", idade: "1 ano", porte: "pequeno", descricao: "Filhote cheia de energia.", disponivel: true, vacinado: false, imagem: "./WhatsApp Image 2026-12-07 at 22.56.20.jpeg"},
+           { nome: "Rex", especie: "cachorro", raca: "Pastor Alemão", idade: "8 anos", porte: "grande", descricao: "Idoso tranquilo, precisa de quintal.", disponivel: true, vacinado: true, imagem: "./WhatsApp Image 2026-12-07 at 22.56.40.jpeg"},
+           { nome: "Paçoca", especie: "cachorro", raca: "Vira-lata", idade: "4 anos", porte: "pequena", descricao: "Esperto e muito companheiro.", disponivel: true, vacinado: true, imagem: "./WhatsApp Image 2026-12-07 at 22.57.08.jpeg"},
+           { nome: "Luna", especie: "gato", raca: "Siamês", idade: "2 anos", porte: "pequeno", descricao: "Curiosa e falante.", disponivel: true, vacinado: true, imagem: "./WhatsApp Image 2026-12-07 at 22.57.42.jpeg"},
+           { nome: "Frajola", especie: "gato", raca: "Sem raça definida", idade: "5 anos", porte: "pequeno", descricao: "Dorminhoco profissional.", disponivel: false, vacinado: true, imagem: "./WhatsApp Image 2026-12-07 at 23.00.59.jpeg"},
+           { nome: "Nina", especie: "gato", raca: "persa", idade: "7 anos", porte: "pequeno", descricao: "Tranquila, gosta de colo.", disponivel: true, vacinado: true, imagem: "./WhatsApp Image 2026-12-07 at 22.59.36.jpeg"},
+           { nome: "Tigrão", especie: "gato", raca: "Sem raça definida", idade: "1 ano", porte: "pequeno", descricao: "Filhote arteiro, se dá bem com cães.", disponivel: true, vacinado: false, imagem: "./WhatsApp Image 2026-12-07 at 22.59.53.jpeg"},
+           { nome: "Floquinho", especie: "coelho", raca: "Mini Lop", idade: "1 ano", porte: "pequeno", descricao: "Dócil, come muita cenoura.", disponivel: true, vacinado: false, imagem: "./WhatsApp Image 2026-12-07 at 23.00.10.jpeg"},
+           { nome: "Amora", especie: "coelho", raca: "Angorá", idade: "3 anos", porte: "pequeno", descricao: "Pelagem longa, precisa de escovação.", disponivel: false, vacinado: true, imagem: "./WhatsApp Image 2026-12-07 at 23.00.58.jpeg"},
+        ];
+        const nomes = { cachorro: "Cachorro", gato: "Gato", coelho: "Coelho"};
+        const lista = document.getElementById("lista");
+        for (let i = 0; i < animais.length; i++) {
+            const a = animais[i];
+            let classe = "card";
+            if (!a.disponivel) {
+                classe = "card adotado";
+            }
+            let status = a.disponivel ? `<span class="tag verde">Disponível</span>` : `<span class="tag cinza">Adotado</span>`;
+            let vacina = a.vacinado ? `<span class="tag azul">Vacinado</span>` :  "";
+            let botao = a.disponivel ? `<button onclick="adotar ('${a.nome}')">Quero adotar</button>` : '<button disabled>Quero adotar</button>';
+
+            lista.innerHTML += `
+            <div class="${classe}">
+            <span class="especie ${a.especie}">${nomes[a.especie]}</span>
+            <img src="${a.imagem}" alt="Foto de ${a.nome}">
+            <div class="info">
+                <h2>${a.nome}</h2>
+                <p class="raca">Raça: ${a.raca}</p>
+                <span class="tag .cinzaclaro">${a.idade}</span>
+                <span class="tag .cinzaclaro">${a.porte}</span>
+                <p class="descricao">${a.descricao}</p>
+                ${status}
+                ${vacina}
+                </div>
+                ${botao}
+                </div>
+                `;
+            }
+        function adotar(nome) {
+           alert("Que legal você quer adotar o " + nome + "! Entraremos em contato.");
+        }
+
+    </script>
+</body>
+</html>
